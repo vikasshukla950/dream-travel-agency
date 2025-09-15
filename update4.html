@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream Travel Agency</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; object-fit: cover; }
+    section { padding: 60px 20px; }
+    h2 { text-align: center; margin-bottom: 30px; font-size: 2rem; color: #333; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(0,0,0,0.6);
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+    nav a { color: #fff; margin: 0 15px; font-weight: 500; }
+    nav a:hover { color: #f39c12; }
+
+    .big-background {
+      position: relative;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      display: flex; justify-content: center; align-items: center;
+      color: white; text-align: center;
+    }
+    .big-background::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .big-background .overlay {
+      position: relative;
+      z-index: 1;
+    }
+    .big-background h1 { font-size: 3rem; margin-bottom: 20px; }
+    .big-background p { font-size: 1.2rem; margin-bottom: 30px; }
+    .btn {
+      padding: 10px 25px; background: #f39c12; color: white;
+      border-radius: 25px; font-weight: bold; transition: 0.3s;
+    }
+    .btn:hover { background: #d35400; }
+
+    .book form {
+      max-width: 900px; margin: auto;
+    }
+
+    .destinations .grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px;
+    }
+    .destinations .card {
+      position: relative; overflow: hidden; border-radius: 10px; height: 250px;
+    }
+    .destinations .card img {
+      width: 100%; height: 100%; transition: transform 0.4s;
+    }
+    .destinations .card:hover img { transform: scale(1.1); }
+    .destinations .card span {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(0,0,0,0.6); color: white; padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .packages .cards {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px;
+    }
+    .packages .card {
+      background: #f9f9f9; border-radius: 10px; padding: 20px;
+      text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .packages .card h3 { margin-bottom: 15px; color: #3498db; }
+    .packages .price { font-size: 1.5rem; color: #e67e22; margin-bottom: 15px; }
+    .packages .card ul { list-style: none; margin-bottom: 20px; }
+    .packages .card ul li { margin: 10px 0; }
+
+    footer {
+      background: #333; color: white; text-align: center; padding: 20px;
+    }
+
+    #topBtn {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #f39c12; color: white; border: none; padding: 12px 16px;
+      border-radius: 50%; cursor: pointer;
+      font-size: 18px; display: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: 0.3s; z-index: 1000;
+    }
+    #topBtn:hover { background: #d35400; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><a href="#home">Dream Travel</a></div>
+    <div class="links">
+      <a href="#home">Big Background</a>
+      <a href="#book">Book</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+    </div>
+  </nav>
+
+  <!-- Big Background -->
+  <section class="big-background" id="home">
+    <div class="overlay">
+      <h1>Explore The World With Us</h1>
+      <p>Your journey begins here. Discover your dream destination today!</p>
+      <a href="#book" class="btn">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Book -->
+  <section class="book" id="book">
+    <h2>Book Your Trip</h2>
+    <form>
+      <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 15px;">
+        <input type="text" placeholder="Where to?" style="flex: 1 1 200px;" required>
+        <input type="text" placeholder="Dates (e.g. Sep 12 - Sep 14)" style="flex: 1 1 200px;" required>
+        <input type="text" placeholder="Travelers (e.g. 2 travelers, 1 room)" style="flex: 1 1 200px;" required>
+        <button type="submit" style="background: #007bff; color: white; border: none; border-radius: 5px; padding: 12px 20px; font-weight: bold; cursor: pointer;">
+          Search
+        </button>
+      </div>
+      <div style="text-align: center;">
+        <label style="margin-right: 20px;"><input type="checkbox"> Add a flight</label>
+        <label><input type="checkbox"> Add a car</label>
+      </div>
+    </form>
+  </section>
+
+  <!-- Destinations -->
+  <section class="destinations" id="destinations">
+    <h2>Popular Destinations</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1600&q=80" alt="Paris">
+        <span>Paris</span>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1600&q=80" alt="Maldives">
+        <span>Maldives</span>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1600&q=80" alt="New York">
+        <span>New York</span>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1554189097-ffe88e998a2b?auto=format&fit=crop&w=1600&q=80" alt="Tokyo">
+        <span>Tokyo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="packages" id="packages">
+    <h2>Travel Packages</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Basic</h3>
+        <div class="price">$499</div>
+        <ul>
+          <li>3 Nights Stay</li>
+          <li>Breakfast Included</li>
+          <li>City Tour</li>
+        </ul>
+        <a href="#book" class="btn">Choose</a>
+      </div>
+      <div class="card">
+        <h3>Premium</h3>
+        <div class="price">$999</div>
+        <ul>
+          <li>7 Nights Stay</li>
+          <li>All Meals</li>
+          <li>Guided Tours</li>
+        </ul>
+        <a href="#book" class="btn">Choose</a>
+      </div>
+      <div class="card">
+        <h3>Luxury</h3>
+        <div class="price">$1999</div>
+        <ul>
+          <li>10 Nights Stay</li>
+          <li>All Inclusive</li>
+          <li>Private Guide</li>
+        </ul>
+        <a href="#book" class="btn">Choose</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Dream Travel Agency | Designed with ❤️</p>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button onclick="topFunction()" id="topBtn" title="Go to top">↑</button>
+
+  <script>
+    let topBtn = document.getElementById("topBtn");
+
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+
+    function topFunction() {
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+    }
+  </script>
+</body>
+</html>

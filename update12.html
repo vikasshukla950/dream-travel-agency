@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dream Travel Agency</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; line-height: 1.6; background: #f8f8f8; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; object-fit: cover; }
+    section { padding: 60px 20px; }
+    h2 { text-align: center; margin-bottom: 30px; font-size: 2rem; color: #333; }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(0,0,0,0.6);
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+    nav a { color: #fff; margin: 0 15px; font-weight: 500; }
+    nav a:hover { color: #f39c12; }
+
+    .big-background {
+      position: relative;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      display: flex; justify-content: center; align-items: center;
+      color: white; text-align: center;
+    }
+    .big-background::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .big-background .overlay {
+      position: relative;
+      z-index: 1;
+    }
+    .big-background h1 { font-size: 3rem; margin-bottom: 20px; }
+    .big-background p { font-size: 1.2rem; margin-bottom: 30px; }
+    .btn {
+      padding: 10px 25px; background: #f39c12; color: white;
+      border-radius: 25px; font-weight: bold; transition: 0.3s;
+    }
+    .btn:hover { background: #d35400; }
+
+    .destinations .grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px;
+    }
+    .destinations .card {
+      position: relative; overflow: hidden; border-radius: 10px; height: 250px;
+    }
+    .destinations .card img {
+      width: 100%; height: 100%; transition: transform 0.4s;
+    }
+    .destinations .card:hover img { transform: scale(1.1); }
+    .destinations .card span {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(0,0,0,0.6); color: white; padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    /* Book Your Trip buttons */
+    .trip-tabs { display:flex; gap:20px; justify-content:center; margin-bottom:20px; }
+    .trip-tab { background:none; border:none; font-size:1rem; padding:8px 15px; cursor:pointer; color:#444; position:relative; }
+    .trip-tab.active { color:#007bff; font-weight:bold; }
+    .trip-tab.active::after {
+      content:""; position:absolute; left:0; bottom:-5px; width:100%; height:3px; background:#007bff;
+    }
+    .trip-content { display:none; }
+    .trip-content.active { display:block; }
+
+    .form-row {
+      display:flex; flex-wrap:wrap; gap:15px; align-items:center; justify-content:space-between;
+    }
+    .form-field {
+      flex:1 1 250px; border:1px solid #ccc; border-radius:10px; padding:10px 15px; background:#fff;
+    }
+    .form-field label { font-size:0.8rem; color:#555; display:block; }
+    .form-field input { border:none; outline:none; font-size:1rem; width:100%; margin-top:5px; cursor:pointer; }
+    .search-btn {
+      background-color:#007bff;color:white;border:none;border-radius:25px;padding:12px 25px;font-weight:bold;cursor:pointer;
+    }
+
+    /* Explore stays section */
+    .explore-stays { padding:60px 20px; background:#fff; }
+    .stay-tabs { display:flex; gap:20px; justify-content:center; margin-bottom:20px; }
+    .stay-tab { background:none; border:none; font-size:1rem; padding:8px 15px; cursor:pointer; color:#444; position:relative; }
+    .stay-tab.active { color:#007bff; font-weight:bold; }
+    .stay-tab.active::after {
+      content:""; position:absolute; left:0; bottom:-5px; width:100%; height:3px; background:#007bff;
+    }
+    .stay-tab-content { display:none; position:relative; }
+    .stay-tab-content.active { display:block; }
+    .card-container {
+      display:flex; gap:15px; overflow-x:auto; scroll-behavior:smooth;
+      padding:10px; scrollbar-width:none;
+    }
+    .card-container::-webkit-scrollbar { display:none; }
+    .stay-card {
+      flex:0 0 250px; background:#fff; border:1px solid #ddd; border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1); padding:10px; text-align:left;
+    }
+    .stay-card img { border-radius:10px; height:150px; width:100%; object-fit:cover; margin-bottom:10px; }
+    .stay-card h3 { font-size:1.1rem; margin:5px 0; }
+    .stay-card p { font-size:0.9rem; color:#555; margin-bottom:5px; }
+    .stay-card span { font-weight:bold; color:#333; }
+    .scroll-btn {
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:rgba(255,255,255,0.9); border:none; font-size:2rem;
+      padding:5px 10px; cursor:pointer; border-radius:50%; box-shadow:0 2px 6px rgba(0,0,0,0.3);
+    }
+    .scroll-btn.left { left:0; }
+    .scroll-btn.right { right:0; }
+
+    .packages .cards {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px;
+    }
+    .packages .card {
+      background: #f9f9f9; border-radius: 10px; padding: 20px;
+      text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .packages .card h3 { margin-bottom: 15px; color: #3498db; }
+    .packages .price { font-size: 1.5rem; color: #e67e22; margin-bottom: 15px; }
+    .packages .card ul { list-style: none; margin-bottom: 20px; }
+    .packages .card ul li { margin: 10px 0; }
+
+    footer {
+      background: #333; color: white; text-align: center; padding: 20px;
+    }
+
+    #topBtn {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #f39c12; color: white; border: none; padding: 12px 16px;
+      border-radius: 50%; cursor: pointer;
+      font-size: 18px; display: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: 0.3s; z-index: 1000;
+    }
+    #topBtn:hover { background: #d35400; }
+
+    /* -------- Calendar Modal -------- */
+    .modal {
+      display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.5); justify-content:center; align-items:center;
+    }
+    .modal-content {
+      background:#fff; padding:20px; border-radius:15px;
+      max-width:800px; width:90%;
+    }
+    .modal-content h3 { text-align:center; margin-bottom:10px; }
+    .calendar-grid {
+      display:grid; grid-template-columns: repeat(7, 1fr); gap:5px; text-align:center;
+    }
+    .calendar-day {
+      padding:10px; cursor:pointer; border-radius:6px;
+    }
+    .calendar-day:hover { background:#e0f0ff; }
+    .calendar-day.selected { background:#007bff; color:#fff; font-weight:bold; }
+    .close { float:right; font-size:22px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><a href="#home">Dream Travel</a></div>
+    <div class="links">
+      <a href="#home">Big Background</a>
+      <a href="#book">Book</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+    </div>
+  </nav>
+
+  <!-- Big Background -->
+  <section class="big-background" id="home">
+    <div class="overlay">
+      <h1>Explore The World With Us</h1>
+      <p>Your journey begins here. Discover your dream destination today!</p>
+      <a href="#book" class="btn">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Book Your Trip -->
+  <section class="book" id="book" style="background:#f8f8f8;">
+    <h2>Book Your Trip</h2>
+    <div style="max-width:1000px;margin:0 auto;background:#fff;border-radius:15px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+      <!-- Tabs -->
+      <div class="trip-tabs">
+        <button class="trip-tab active" data-tab="stays">Stays</button>
+        <button class="trip-tab" data-tab="flights">Flights</button>
+        <button class="trip-tab" data-tab="cars">Cars</button>
+        <button class="trip-tab" data-tab="packages">Packages</button>
+        <button class="trip-tab" data-tab="things">Things to do</button>
+        <button class="trip-tab" data-tab="cruises">Cruises</button>
+      </div>
+
+      <!-- Stays -->
+      <div class="trip-content active" id="stays">
+        <form class="form-row">
+          <div class="form-field"><label>Destination</label><input type="text" placeholder="Where are you going?"></div>
+          <div class="form-field"><label>Check-in / Check-out</label><input type="text" class="date-input" placeholder="Select dates"></div>
+          <div class="form-field"><label>Guests & Rooms</label><input type="text" placeholder="2 travelers, 1 room"></div>
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+      </div>
+
+      <!-- Flights -->
+      <div class="trip-content" id="flights">
+        <form class="form-row">
+          <div class="form-field"><label>From</label><input type="text" placeholder="Enter departure city"></div>
+          <div class="form-field"><label>To</label><input type="text" placeholder="Enter destination"></div>
+          <div class="form-field"><label>Departure</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>Return</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>Travelers</label><input type="text" placeholder="2 adults"></div>
+          <button type="submit" class="search-btn">Search Flights</button>
+        </form>
+      </div>
+
+      <!-- Cars -->
+      <div class="trip-content" id="cars">
+        <form class="form-row">
+          <div class="form-field"><label>Pickup Location</label><input type="text" placeholder="City or Airport"></div>
+          <div class="form-field"><label>Dropoff Location</label><input type="text" placeholder="City or Airport"></div>
+          <div class="form-field"><label>Pickup Date</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>Dropoff Date</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>Driver Age</label><input type="number" placeholder="30"></div>
+          <button type="submit" class="search-btn">Search Cars</button>
+        </form>
+      </div>
+
+      <!-- Packages -->
+      <div class="trip-content" id="packages">
+        <form class="form-row">
+          <div class="form-field"><label>Origin</label><input type="text" placeholder="Where from?"></div>
+          <div class="form-field"><label>Destination</label><input type="text" placeholder="Where to?"></div>
+          <div class="form-field"><label>Start Date</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>End Date</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>Travelers</label><input type="text" placeholder="2 adults"></div>
+          <button type="submit" class="search-btn">Search Packages</button>
+        </form>
+      </div>
+
+      <!-- Things to do -->
+      <div class="trip-content" id="things">
+        <form class="form-row">
+          <div class="form-field"><label>Destination / Activity</label><input type="text" placeholder="City or activity"></div>
+          <div class="form-field"><label>Date</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>Travelers</label><input type="text" placeholder="2 adults"></div>
+          <button type="submit" class="search-btn">Search Activities</button>
+        </form>
+      </div>
+
+      <!-- Cruises -->
+      <div class="trip-content" id="cruises">
+        <form class="form-row">
+          <div class="form-field"><label>Departure Port</label><input type="text" placeholder="Port name"></div>
+          <div class="form-field"><label>Destination</label><input type="text" placeholder="Cruise destination"></div>
+          <div class="form-field"><label>Departure Date</label><input type="text" class="date-input" placeholder="Select date"></div>
+          <div class="form-field"><label>Travelers</label><input type="text" placeholder="2 adults"></div>
+          <button type="submit" class="search-btn">Search Cruises</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calendar Modal -->
+  <div id="calendarModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Select Date</h3>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <button id="calendarDone" class="search-btn" style="margin-top:15px;">Done</button>
+    </div>
+  </div>
+
+  <!-- Destinations -->
+  <section class="destinations" id="destinations">
+    <h2>Popular Destinations</h2>
+    <div class="grid">
+      <div class="card"><img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1600&q=80" alt="Paris"><span>Paris</span></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1600&q=80" alt="Maldives"><span>Maldives</span></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1600&q=80" alt="New York"><span>New York</span></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?auto=format&fit=crop&w=1600&q=80" alt="Tokyo"><span>Tokyo</span></div>
+    </div>
+  </section>
+
+  <!-- Explore stays -->
+  <section class="explore-stays" id="explore-stays">
+    <h2>Explore stays in popular destinations</h2>
+    <p style="text-align:center; margin-bottom:20px; color:#666;">Average prices based on current calendar month</p>
+    <div class="stay-tabs">
+      <button class="stay-tab active" data-tab="beach">Beach</button>
+      <button class="stay-tab" data-tab="culture">Culture</button>
+      <button class="stay-tab" data-tab="ski">Ski</button>
+      <button class="stay-tab" data-tab="family">Family</button>
+      <button class="stay-tab" data-tab="wellness">Wellness and Relaxation</button>
+    </div>
+    <div class="stay-tab-content active" id="beach">
+      <button class="scroll-btn left">‹</button>
+      <div class="card-container">
+        <div class="stay-card"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Ubud"><h3>Ubud</h3><p>Bali, Indonesia</p><span>$173 avg. nightly price</span></div>
+        <div class="stay-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Nusa Dua"><h3>Nusa Dua</h3><p>Bali, Indonesia</p><span>$213 avg. nightly price</span></div>
+        <div class="stay-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Koh Samui"><h3>Koh Samui</h3><p>Thailand</p><span>$160 avg. nightly price</span></div>
+        <div class="stay-card"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Phuket"><h3>Phuket</h3><p>Thailand</p><span>$120 avg. nightly price</span></div>
+      </div>
+      <button class="scroll-btn right">›</button>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="packages" id="packages">
+    <h2>Our Packages</h2>
+    <div class="cards">
+      <div class="card"><h3>Romantic Getaway</h3><div class="price">$999</div><ul><li>5 Nights Stay</li><li>Couple Spa</li><li>Private Beach Dinner</li></ul><a href="#" class="btn">Book Now</a></div>
+      <div class="card"><h3>Family Fun</h3><div class="price">$1299</div><ul><li>7 Nights Stay</li><li>Theme Park Tickets</li><li>All Meals Included</li></ul><a href="#" class="btn">Book Now</a></div>
+      <div class="card"><h3>Adventure Trip</h3><div class="price">$899</div><ul><li>3 Nights Camping</li><li>Rafting & Hiking</li><li>All Transfers</li></ul><a href="#" class="btn">Book Now</a></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Dream Travel Agency. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Scroll to top button -->
+  <button id="topBtn" title="Go to top">↑</button>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.trip-tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        document.querySelectorAll('.trip-tab').forEach(t=>t.classList.remove('active'));
+        document.querySelectorAll('.trip-content').forEach(c=>c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.stay-tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        document.querySelectorAll('.stay-tab').forEach(t=>t.classList.remove('active'));
+        document.querySelectorAll('.stay-tab-content').forEach(c=>c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.stay-tab-content').forEach(content=>{
+      let container=content.querySelector('.card-container');
+      let leftBtn=content.querySelector('.scroll-btn.left');
+      let rightBtn=content.querySelector('.scroll-btn.right');
+      if(container&&leftBtn&&rightBtn){
+        leftBtn.addEventListener('click',()=>{ container.scrollBy({left:-300,behavior:'smooth'}); });
+        rightBtn.addEventListener('click',()=>{ container.scrollBy({left:300,behavior:'smooth'}); });
+      }
+    });
+
+    let topBtn=document.getElementById('topBtn');
+    window.onscroll=function(){
+      if(document.body.scrollTop>200||document.documentElement.scrollTop>200){
+        topBtn.style.display="block";
+      } else { topBtn.style.display="none"; }
+    };
+    topBtn.addEventListener('click',()=>{ window.scrollTo({top:0,behavior:'smooth'}); });
+
+    /* -------- Calendar Popup Logic -------- */
+    const modal=document.getElementById("calendarModal");
+    const grid=document.getElementById("calendarGrid");
+    const closeBtn=document.querySelector(".modal .close");
+    const doneBtn=document.getElementById("calendarDone");
+    let activeInput=null;
+
+    // Generate simple calendar (current month)
+    function generateCalendar(){
+      grid.innerHTML="";
+      let today=new Date();
+      let year=today.getFullYear(), month=today.getMonth();
+      let firstDay=new Date(year,month,1).getDay();
+      let daysInMonth=new Date(year,month+1,0).getDate();
+      // Fill blank start
+      for(let i=0;i<firstDay;i++){
+        let blank=document.createElement("div");
+        grid.appendChild(blank);
+      }
+      // Fill days
+      for(let d=1;d<=daysInMonth;d++){
+        let cell=document.createElement("div");
+        cell.classList.add("calendar-day");
+        cell.textContent=d;
+        cell.addEventListener("click",()=>{
+          grid.querySelectorAll(".calendar-day").forEach(c=>c.classList.remove("selected"));
+          cell.classList.add("selected");
+          if(activeInput){ activeInput.value=`${month+1}/${d}/${year}`; }
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    // Open modal on input click
+    document.querySelectorAll(".date-input").forEach(input=>{
+      input.addEventListener("click",()=>{
+        activeInput=input;
+        generateCalendar();
+        modal.style.display="flex";
+      });
+    });
+
+    closeBtn.onclick=()=>{ modal.style.display="none"; };
+    doneBtn.onclick=()=>{ modal.style.display="none"; };
+    window.onclick=(e)=>{ if(e.target==modal){ modal.style.display="none"; } };
+  </script>
+</body>
+</html>
